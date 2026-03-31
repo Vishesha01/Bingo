@@ -1,0 +1,254 @@
+/* ============================================================
+   BingoGame.css — styles for the Bingo game UI
+   ============================================================ */
+
+/* ---------- Keyframe animations ---------- */
+
+@keyframes lastCalledIn {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% { transform: translateX(0); }
+  20%  { transform: translateX(-6px); }
+  40%  { transform: translateX(6px); }
+  60%  { transform: translateX(-4px); }
+  80%  { transform: translateX(4px); }
+}
+
+/* ---------- Root container ---------- */
+
+.bingo-game {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: 8px;
+  background: #f5f5f5;
+  font-family: sans-serif;
+}
+
+/* ---------- Status bar ---------- */
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
+  background: #1a1a2e;
+  color: #fff;
+  border-radius: 6px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.status-bar .remaining-count {
+  font-size: 0.9rem;
+}
+
+.status-bar .win-notification {
+  font-weight: bold;
+  color: #ffd700;
+  font-size: 1rem;
+}
+
+.status-bar .no-winner-notification {
+  font-weight: bold;
+  color: #ff6b6b;
+  font-size: 1rem;
+}
+
+.status-bar button {
+  margin-left: auto;
+  padding: 6px 14px;
+  background: #e94560;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.status-bar button:hover {
+  background: #c73652;
+}
+
+/* ---------- Main layout (card + caller panel) ---------- */
+
+.bingo-game__main {
+  display: flex;
+  flex-direction: column;   /* mobile: stacked */
+  flex: 1;
+  gap: 12px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+/* Side-by-side on viewports ≥ 768 px */
+@media (min-width: 768px) {
+  .bingo-game__main {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+/* ---------- Bingo card ---------- */
+
+.bingo-card {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+/* BINGO header row */
+.bingo-header {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.bingo-header-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 36px;
+  background: #1a1a2e;
+  color: #ffd700;
+  font-weight: bold;
+  font-size: 1.1rem;
+  border-radius: 4px;
+}
+
+/* 5×5 grid */
+.bingo-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+
+/* Individual cell button */
+.bingo-cell {
+  min-width: 44px;
+  min-height: 44px;
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.bingo-cell:hover:not(:disabled) {
+  border-color: #1a1a2e;
+}
+
+/* Marked cell */
+.bingo-cell.marked {
+  background: #4caf50;
+  border-color: #388e3c;
+  color: #fff;
+}
+
+/* Winning cell */
+.bingo-cell.winning {
+  background: #ffd700;
+  border-color: #f9a825;
+  color: #1a1a2e;
+  font-weight: bold;
+}
+
+/* Invalid-click shake */
+.invalid-click {
+  animation: shake 0.2s ease-in-out;
+}
+
+/* ---------- Caller panel ---------- */
+
+.caller-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Large animated number display */
+.last-called {
+  font-size: 4rem;
+  font-weight: bold;
+  color: #1a1a2e;
+  min-width: 100px;
+  text-align: center;
+  animation: lastCalledIn 0.35s ease-out both;
+}
+
+.caller-panel button {
+  padding: 10px 24px;
+  background: #1a1a2e;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.caller-panel button:hover:not(:disabled) {
+  background: #e94560;
+}
+
+.caller-panel button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Called-number history list */
+.called-history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  overflow-y: auto;
+  max-height: 200px;
+}
+
+@media (min-width: 768px) {
+  .called-history {
+    max-height: calc(100vh - 220px);
+  }
+}
+
+.called-history li {
+  background: #1a1a2e;
+  color: #fff;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
